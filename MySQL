@@ -1,0 +1,224 @@
+ CREATE DATABASE student_db;
+Query OK, 1 row affected (0.11 sec)
+
+ USE student_db;
+Database changed
+mysql> CREATE TABLE students (
+    ->     student_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     student_name VARCHAR(100),
+    ->     email VARCHAR(100) UNIQUE,
+    ->     department VARCHAR(50),
+    ->     age INT,
+    ->     marks DECIMAL(5,2)
+    -> );
+Query OK, 0 rows affected (0.18 sec)
+
+ INSERT INTO students (student_name, email, department, age, marks)
+    -> VALUES
+    -> ('John', 'john@gmail.com', 'CSE', 20, 85.50),
+    -> ('David', 'david@gmail.com', 'ECE', 21, 78.50),
+    -> ('Smith', 'smith@gmail.com', 'IT', 20, 90.00),
+    -> ('Robert', 'robert@gmail.com', 'CSE', 22, 88.50),
+    -> ('Priya', 'priya@gmail.com', 'ECE', 21, 92.00),
+    -> ('Rahul', 'rahul@gmail.com', 'IT', 20, 75.50),
+    -> ('Anjali', 'anjali@gmail.com', 'CSE', 22, 95.00),
+    -> ('Kiran', 'kiran@gmail.com', 'EEE', 21, 80.50),
+    -> ('Sneha', 'sneha@gmail.com', 'IT', 20, 89.00),
+    -> ('Arjun', 'arjun@gmail.com', 'ECE', 22, 82.50);
+Query OK, 10 rows affected (0.03 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM students;
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          1 | John         | john@gmail.com   | CSE        |   20 | 85.50 |
+|          2 | David        | david@gmail.com  | ECE        |   21 | 78.50 |
+|          3 | Smith        | smith@gmail.com  | IT         |   20 | 90.00 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 | 88.50 |
+|          5 | Priya        | priya@gmail.com  | ECE        |   21 | 92.00 |
+|          6 | Rahul        | rahul@gmail.com  | IT         |   20 | 75.50 |
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 95.00 |
+|          8 | Kiran        | kiran@gmail.com  | EEE        |   21 | 80.50 |
+|          9 | Sneha        | sneha@gmail.com  | IT         |   20 | 89.00 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 | 82.50 |
++------------+--------------+------------------+------------+------+-------+
+
+
+
+2.    CREATE DATABASE company_db1;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> use company_db1;
+Database changed
+mysql> CREATE TABLE employees (
+    ->     employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     employee_name VARCHAR(100),
+    ->     designation VARCHAR(50),
+    ->     department VARCHAR(50),
+    ->     salary DECIMAL(10,2),
+    ->     joining_date DATE
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO employees (employee_name, designation, department, salary, joining_date)
+    -> VALUES
+    -> ('John', 'Manager', 'HR', 50000.00, '2022-01-15'),
+    -> ('David', 'Developer', 'IT', 45000.00, '2021-03-20'),
+    -> ('Smith', 'Tester', 'IT', 35000.00, '2023-05-10'),
+    -> ('Robert', 'Analyst', 'Finance', 40000.00, '2022-07-12'),
+    -> ('Priya', 'Designer', 'IT', 38000.00, '2021-09-25'),
+    -> ('Rahul', 'Accountant', 'Finance', 42000.00, '2020-11-18'),
+    -> ('Anjali', 'HR Executive', 'HR', 30000.00, '2023-02-14'),
+    -> ('Kiran', 'Team Leader', 'IT', 55000.00, '2019-06-05'),
+    -> ('Sneha', 'Developer', 'IT', 47000.00, '2022-08-22'),
+    -> ('Arjun', 'Manager', 'Sales', 60000.00, '2020-04-30');
+Query OK, 10 rows affected (0.05 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM employees;
++-------------+---------------+--------------+------------+----------+--------------+
+| employee_id | employee_name | designation  | department | salary   | joining_date |
++-------------+---------------+--------------+------------+----------+--------------+
+|           1 | John          | Manager      | HR         | 50000.00 | 2022-01-15   |
+|           2 | David         | Developer    | IT         | 45000.00 | 2021-03-20   |
+|           3 | Smith         | Tester       | IT         | 35000.00 | 2023-05-10   |
+|           4 | Robert        | Analyst      | Finance    | 40000.00 | 2022-07-12   |
+|           5 | Priya         | Designer     | IT         | 38000.00 | 2021-09-25   |
+|           6 | Rahul         | Accountant   | Finance    | 42000.00 | 2020-11-18   |
+|           7 | Anjali        | HR Executive | HR         | 30000.00 | 2023-02-14   |
+|           8 | Kiran         | Team Leader  | IT         | 55000.00 | 2019-06-05   |
+|           9 | Sneha         | Developer    | IT         | 47000.00 | 2022-08-22   |
+|          10 | Arjun         | Manager      | Sales      | 60000.00 | 2020-04-30   |
++-------------+---------------+--------------+------------+----------+--------------+
+
+
+
+
+3.    CREATE DATABASE inventory_db;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE inventory_db;
+Database changed
+mysql> CREATE TABLE products (
+    ->     product_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     product_name VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     price DECIMAL(10,2),
+    ->     quantity INT,
+    ->     supplier VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> INSERT INTO products (product_name, category, price, quantity, supplier)
+    -> VALUES
+    -> ('Laptop', 'Electronics', 55000.00, 10, 'Dell'),
+    -> ('Mobile', 'Electronics', 25000.00, 20, 'Samsung'),
+    -> ('Keyboard', 'Accessories', 1500.00, 30, 'HP'),
+    -> ('Mouse', 'Accessories', 800.00, 40, 'Logitech'),
+    -> ('Monitor', 'Electronics', 12000.00, 15, 'LG'),
+    -> ('Printer', 'Electronics', 18000.00, 8, 'Canon'),
+    -> ('Chair', 'Furniture', 5000.00, 12, 'Godrej'),
+    -> ('Table', 'Furniture', 7500.00, 10, 'IKEA'),
+    -> ('Headphones', 'Accessories', 2000.00, 25, 'Sony'),
+    -> ('Tablet', 'Electronics', 30000.00, 5, 'Apple');
+Query OK, 10 rows affected (0.05 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM products;
++------------+--------------+-------------+----------+----------+----------+
+| product_id | product_name | category    | price    | quantity | supplier |
++------------+--------------+-------------+----------+----------+----------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell     |
+|          2 | Mobile       | Electronics | 25000.00 |       20 | Samsung  |
+|          3 | Keyboard     | Accessories |  1500.00 |       30 | HP       |
+|          4 | Mouse        | Accessories |   800.00 |       40 | Logitech |
+|          5 | Monitor      | Electronics | 12000.00 |       15 | LG       |
+|          6 | Printer      | Electronics | 18000.00 |        8 | Canon    |
+|          7 | Chair        | Furniture   |  5000.00 |       12 | Godrej   |
+|          8 | Table        | Furniture   |  7500.00 |       10 | IKEA     |
+|          9 | Headphones   | Accessories |  2000.00 |       25 | Sony     |
+|         10 | Tablet       | Electronics | 30000.00 |        5 | Apple    |
++------------+--------------+-------------+----------+----------+----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT product_name, price FROM products;
++--------------+----------+
+| product_name | price    |
++--------------+----------+
+| Laptop       | 55000.00 |
+| Mobile       | 25000.00 |
+| Keyboard     |  1500.00 |
+| Mouse        |   800.00 |
+| Monitor      | 12000.00 |
+| Printer      | 18000.00 |
+| Chair        |  5000.00 |
+| Table        |  7500.00 |
+| Headphones   |  2000.00 |
+| Tablet       | 30000.00 |
++--------------+----------+
+
+
+
+
+4. USE hospital_db;
+Database changed
+mysql> CREATE TABLE patients (
+    ->     patient_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     patient_name VARCHAR(100),
+    ->     age INT,
+    ->     gender VARCHAR(20),
+    ->     disease VARCHAR(100),
+    ->     doctor_name VARCHAR(100),
+    ->     admission_date DATE
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO patients (patient_name, age, gender, disease, doctor_name, admission_date)
+    -> VALUES
+    -> ('John', 25, 'Male', 'Fever', 'Dr. Kumar', '2026-01-10'),
+    -> ('Priya', 30, 'Female', 'Diabetes', 'Dr. Reddy', '2026-01-12'),
+    -> ('David', 45, 'Male', 'Heart Disease', 'Dr. Sharma', '2026-01-15'),
+    -> ('Anjali', 28, 'Female', 'Asthma', 'Dr. Kumar', '2026-01-18'),
+    -> ('Rahul', 35, 'Male', 'Malaria', 'Dr. Singh', '2026-01-20'),
+    -> ('Sneha', 22, 'Female', 'Migraine', 'Dr. Reddy', '2026-01-22'),
+    -> ('Robert', 50, 'Male', 'Blood Pressure', 'Dr. Sharma', '2026-01-25'),
+    -> ('Kiran', 40, 'Male', 'Arthritis', 'Dr. Kumar', '2026-01-27'),
+    -> ('Divya', 32, 'Female', 'Thyroid', 'Dr. Singh', '2026-01-28'),
+    -> ('Arjun', 27, 'Male', 'Dengue', 'Dr. Reddy', '2026-01-30');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM patients;
++------------+--------------+------+--------+----------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease        | doctor_name | admission_date |
++------------+--------------+------+--------+----------------+-------------+----------------+
+|          1 | John         |   25 | Male   | Fever          | Dr. Kumar   | 2026-01-10     |
+|          2 | Priya        |   30 | Female | Diabetes       | Dr. Reddy   | 2026-01-12     |
+|          3 | David        |   45 | Male   | Heart Disease  | Dr. Sharma  | 2026-01-15     |
+|          4 | Anjali       |   28 | Female | Asthma         | Dr. Kumar   | 2026-01-18     |
+|          5 | Rahul        |   35 | Male   | Malaria        | Dr. Singh   | 2026-01-20     |
+|          6 | Sneha        |   22 | Female | Migraine       | Dr. Reddy   | 2026-01-22     |
+|          7 | Robert       |   50 | Male   | Blood Pressure | Dr. Sharma  | 2026-01-25     |
+|          8 | Kiran        |   40 | Male   | Arthritis      | Dr. Kumar   | 2026-01-27     |
+|          9 | Divya        |   32 | Female | Thyroid        | Dr. Singh   | 2026-01-28     |
+|         10 | Arjun        |   27 | Male   | Dengue         | Dr. Reddy   | 2026-01-30     |
++------------+--------------+------+--------+----------------+-------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT patient_name, disease FROM patients;
++--------------+----------------+
+| patient_name | disease        |
++--------------+----------------+
+| John         | Fever          |
+| Priya        | Diabetes       |
+| David        | Heart Disease  |
+| Anjali       | Asthma         |
+| Rahul        | Malaria        |
+| Sneha        | Migraine       |
+| Robert       | Blood Pressure |
+| Kiran        | Arthritis      |
+| Divya        | Thyroid        |
+| Arjun        | Dengue         |
++--------------+----------------+
