@@ -1,0 +1,213 @@
+
+mysql>  USE student_db;
+Database changed
+mysql> UPDATE students
+    -> SET marks = 95
+    -> WHERE student_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE students
+    -> SET department = 'CSE'
+    -> WHERE student_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> DELETE FROM students
+    -> WHERE student_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> UPDATE students
+    -> SET marks = marks + 5;
+Query OK, 10 rows affected (0.02 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+mysql> SELECT *
+    -> FROM students
+    -> ORDER BY marks DESC;
++------------+--------------+------------------+------------+------+--------+
+| student_id | student_name | email            | department | age  | marks  |
++------------+--------------+------------------+------------+------+--------+
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 100.00 |
+|          5 | Priya        | priya@gmail.com  | ECE        |   21 |  97.00 |
+|          3 | Smith        | smith@gmail.com  | IT         |   20 |  95.00 |
+|          9 | Sneha        | sneha@gmail.com  | IT         |   20 |  94.00 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 |  93.50 |
+|          1 | John         | john@gmail.com   | CSE        |   20 |  90.50 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 |  87.50 |
+|          8 | Kiran        | kiran@gmail.com  | EEE        |   21 |  85.50 |
+|          2 | David        | david@gmail.com  | ECE        |   21 |  83.50 |
+|          6 | Rahul        | rahul@gmail.com  | IT         |   20 |  80.50 |
++------------+--------------+------------------+------------+------+--------+
+
+
+
+ USE hospital_db;
+Database changed
+mysql> UPDATE patients
+    -> SET doctor_name = 'Dr. Sharma'
+    -> WHERE patient_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE patients
+    -> SET disease = 'Diabetes'
+    -> WHERE patient_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+
+mysql> UPDATE patients
+    -> SET admission_date = '2025-12-01'
+    -> WHERE patient_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> SELECT *
+    -> FROM patients
+    -> ORDER BY admission_date ASC;
++------------+--------------+------+--------+----------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease        | doctor_name | admission_date |
++------------+--------------+------+--------+----------------+-------------+----------------+
+|          1 | John         |   25 | Male   | Fever          | Dr. Kumar   | 2026-01-10     |
+|          2 | Priya        |   30 | Female | Diabetes       | Dr. Reddy   | 2026-01-12     |
+|          3 | David        |   45 | Male   | Heart Disease  | Dr. Sharma  | 2026-01-15     |
+|          4 | Anjali       |   28 | Female | Asthma         | Dr. Kumar   | 2026-01-18     |
+|          5 | Rahul        |   35 | Male   | Malaria        | Dr. Singh   | 2026-01-20     |
+|          6 | Sneha        |   22 | Female | Migraine       | Dr. Reddy   | 2026-01-22     |
+|          7 | Robert       |   50 | Male   | Blood Pressure | Dr. Sharma  | 2026-01-25     |
+|          8 | Kiran        |   40 | Male   | Arthritis      | Dr. Kumar   | 2026-01-27     |
+|          9 | Divya        |   32 | Female | Thyroid        | Dr. Singh   | 2026-01-28     |
+|         10 | Arjun        |   27 | Male   | Dengue         | Dr. Reddy   | 2026-01-30     |
++------------+--------------+------+--------+----------------+-------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM patients
+    -> ORDER BY admission_date DESC;
++------------+--------------+------+--------+----------------+-------------+----------------+
+| patient_id | patient_name | age  | gender | disease        | doctor_name | admission_date |
++------------+--------------+------+--------+----------------+-------------+----------------+
+|         10 | Arjun        |   27 | Male   | Dengue         | Dr. Reddy   | 2026-01-30     |
+|          9 | Divya        |   32 | Female | Thyroid        | Dr. Singh   | 2026-01-28     |
+|          8 | Kiran        |   40 | Male   | Arthritis      | Dr. Kumar   | 2026-01-27     |
+|          7 | Robert       |   50 | Male   | Blood Pressure | Dr. Sharma  | 2026-01-25     |
+|          6 | Sneha        |   22 | Female | Migraine       | Dr. Reddy   | 2026-01-22     |
+|          5 | Rahul        |   35 | Male   | Malaria        | Dr. Singh   | 2026-01-20     |
+|          4 | Anjali       |   28 | Female | Asthma         | Dr. Kumar   | 2026-01-18     |
+|          3 | David        |   45 | Male   | Heart Disease  | Dr. Sharma  | 2026-01-15     |
+|          2 | Priya        |   30 | Female | Diabetes       | Dr. Reddy   | 2026-01-12     |
+|          1 | John         |   25 | Male   | Fever          | Dr. Kumar   | 2026-01-10     |
++------------+--------------+------+--------+----------------+-------------+----------------+
+10 rows in set (0.00 sec)
+
+
+
+mysql>  USE library_db1;
+Database changed
+mysql> UPDATE books
+    -> SET price = price * 1.05;
+Query OK, 10 rows affected (0.05 sec)
+Rows matched: 10  Changed: 10  Warnings: 0
+
+mysql> UPDATE books
+    -> SET available_copies = available_copies + 10
+    -> WHERE book_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> UPDATE books
+    -> SET category = 'Programming'
+    -> WHERE book_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> DELETE FROM books
+    -> WHERE book_id = 101;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT *
+    -> FROM books
+    -> ORDER BY price DESC
+    -> LIMIT 3;
++---------+--------------+-----------------+-----------+--------+------------------+
+| book_id | book_name    | author          | category  | price  | available_copies |
++---------+--------------+-----------------+-----------+--------+------------------+
+|      10 | Steve Jobs   | Walter Isaacson | Biography | 630.00 |                5 |
+|       4 | Harry Potter | J.K. Rowling    | Fantasy   | 577.50 |               12 |
+|       9 | The Hobbit   | J.R.R. Tolkien  | Fantasy   | 523.95 |                7 |
++---------+--------------+-----------------+-----------+--------+------------------+
+
+
+
+ USE student_db;
+Database changed
+mysql> SELECT COUNT(*) AS total_students
+    -> FROM students;
++----------------+
+| total_students |
++----------------+
+|             10 |
++----------------+
+1 row in set (0.09 sec)
+
+mysql> SELECT AVG(marks) AS average_marks
+    -> FROM students;
++---------------+
+| average_marks |
++---------------+
+|     90.700000 |
++---------------+
+1 row in set (0.05 sec)
+
+mysql> SELECT MAX(marks) AS highest_marks
+    -> FROM students;
++---------------+
+| highest_marks |
++---------------+
+|        100.00 |
++---------------+
+1 row in set (0.05 sec)
+
+mysql> SELECT MIN(marks) AS lowest_marks
+    -> FROM students;
++--------------+
+| lowest_marks |
++--------------+
+|        80.50 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(marks) AS total_marks
+    -> FROM students;
++-------------+
+| total_marks |
++-------------+
+|      907.00 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT department, COUNT(*) AS total_students
+    -> FROM students
+    -> GROUP BY department;
++------------+----------------+
+| department | total_students |
++------------+----------------+
+| CSE        |              3 |
+| ECE        |              3 |
+| IT         |              3 |
+| EEE        |              1 |
++------------+----------------+
+4 rows in set (0.05 sec)
+
+mysql> SELECT department, AVG(marks) AS average_marks
+    -> FROM students
+    -> GROUP BY department;
++------------+---------------+
+| department | average_marks |
++------------+---------------+
+| CSE        |     94.666667 |
+| ECE        |     89.333333 |
+| IT         |     89.833333 |
+| EEE        |     85.500000 |
++------------+---------------+
