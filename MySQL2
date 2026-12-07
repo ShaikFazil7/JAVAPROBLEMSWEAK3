@@ -1,0 +1,298 @@
+ CREATE DATABASE library_db1;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> USE library_db1;
+Database changed
+mysql> CREATE TABLE books (
+    ->     book_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     book_name VARCHAR(150),
+    ->     author VARCHAR(100),
+    ->     category VARCHAR(50),
+    ->     price DECIMAL(10,2),
+    ->     available_copies INT
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> INSERT INTO books
+    -> (book_name, author, category, price, available_copies)
+    -> VALUES
+    -> ('Wings of Fire', 'A.P.J. Abdul Kalam', 'Autobiography', 350.00, 10),
+    ->
+    -> ('The Alchemist', 'Paulo Coelho', 'Fiction', 299.00, 15),
+    ->
+    -> ('Rich Dad Poor Dad', 'Robert Kiyosaki', 'Finance', 450.00, 8),
+    ->
+    -> ('Harry Potter', 'J.K. Rowling', 'Fantasy', 550.00, 12),
+    ->
+    -> ('The Great Gatsby', 'F. Scott Fitzgerald', 'Fiction', 250.00, 6),
+    ->
+    -> ('Atomic Habits', 'James Clear', 'Self-Help', 399.00, 20),
+    ->
+    -> ('Think and Grow Rich', 'Napoleon Hill', 'Finance', 320.00, 9),
+    ->
+    -> ('Ikigai', 'Hector Garcia', 'Self-Help', 280.00, 14),
+    ->
+    -> ('The Hobbit', 'J.R.R. Tolkien', 'Fantasy', 499.00, 7),
+    ->
+    -> ('Steve Jobs', 'Walter Isaacson', 'Biography', 600.00, 5);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM books;
++---------+---------------------+---------------------+---------------+--------+------------------+
+| book_id | book_name           | author              | category      | price  | available_copies |
++---------+---------------------+---------------------+---------------+--------+------------------+
+|       1 | Wings of Fire       | A.P.J. Abdul Kalam  | Autobiography | 350.00 |               10 |
+|       2 | The Alchemist       | Paulo Coelho        | Fiction       | 299.00 |               15 |
+|       3 | Rich Dad Poor Dad   | Robert Kiyosaki     | Finance       | 450.00 |                8 |
+|       4 | Harry Potter        | J.K. Rowling        | Fantasy       | 550.00 |               12 |
+|       5 | The Great Gatsby    | F. Scott Fitzgerald | Fiction       | 250.00 |                6 |
+|       6 | Atomic Habits       | James Clear         | Self-Help     | 399.00 |               20 |
+|       7 | Think and Grow Rich | Napoleon Hill       | Finance       | 320.00 |                9 |
+|       8 | Ikigai              | Hector Garcia       | Self-Help     | 280.00 |               14 |
+|       9 | The Hobbit          | J.R.R. Tolkien      | Fantasy       | 499.00 |                7 |
+|      10 | Steve Jobs          | Walter Isaacson     | Biography     | 600.00 |                5 |
++---------+---------------------+---------------------+---------------+--------+------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT *
+    -> FROM books
+    -> WHERE category = 'Fiction';
++---------+------------------+---------------------+----------+--------+------------------+
+| book_id | book_name        | author              | category | price  | available_copies |
++---------+------------------+---------------------+----------+--------+------------------+
+|       2 | The Alchemist    | Paulo Coelho        | Fiction  | 299.00 |               15 |
+|       5 | The Great Gatsby | F. Scott Fitzgerald | Fiction  | 250.00 |                6 |
++---------+------------------+---------------------+----------+--------+------------------+
+2 rows in set (0.07 sec)
+
+
+mysql> use student_db;
+Database changed
+mysql> SELECT *
+    -> FROM students
+    -> WHERE marks > 80;
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          1 | John         | john@gmail.com   | CSE        |   20 | 85.50 |
+|          3 | Smith        | smith@gmail.com  | IT         |   20 | 90.00 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 | 88.50 |
+|          5 | Priya        | priya@gmail.com  | ECE        |   21 | 92.00 |
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 95.00 |
+|          8 | Kiran        | kiran@gmail.com  | EEE        |   21 | 80.50 |
+|          9 | Sneha        | sneha@gmail.com  | IT         |   20 | 89.00 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 | 82.50 |
++------------+--------------+------------------+------------+------+-------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM students
+    -> WHERE age BETWEEN 18 AND 22;
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          1 | John         | john@gmail.com   | CSE        |   20 | 85.50 |
+|          2 | David        | david@gmail.com  | ECE        |   21 | 78.50 |
+|          3 | Smith        | smith@gmail.com  | IT         |   20 | 90.00 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 | 88.50 |
+|          5 | Priya        | priya@gmail.com  | ECE        |   21 | 92.00 |
+|          6 | Rahul        | rahul@gmail.com  | IT         |   20 | 75.50 |
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 95.00 |
+|          8 | Kiran        | kiran@gmail.com  | EEE        |   21 | 80.50 |
+|          9 | Sneha        | sneha@gmail.com  | IT         |   20 | 89.00 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 | 82.50 |
++------------+--------------+------------------+------------+------+-------+
+10 rows in set (0.05 sec)
+
+mysql> SELECT *
+    -> FROM students
+    -> WHERE department = 'CSE';
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          1 | John         | john@gmail.com   | CSE        |   20 | 85.50 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 | 88.50 |
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 95.00 |
++------------+--------------+------------------+------------+------+-------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM students
+    -> WHERE marks BETWEEN 60 AND 90;
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          1 | John         | john@gmail.com   | CSE        |   20 | 85.50 |
+|          2 | David        | david@gmail.com  | ECE        |   21 | 78.50 |
+|          3 | Smith        | smith@gmail.com  | IT         |   20 | 90.00 |
+|          4 | Robert       | robert@gmail.com | CSE        |   22 | 88.50 |
+|          6 | Rahul        | rahul@gmail.com  | IT         |   20 | 75.50 |
+|          8 | Kiran        | kiran@gmail.com  | EEE        |   21 | 80.50 |
+|          9 | Sneha        | sneha@gmail.com  | IT         |   20 | 89.00 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 | 82.50 |
++------------+--------------+------------------+------------+------+-------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM students
+    -> WHERE name LIKE 'A%';
+ERROR 1054 (42S22): Unknown column 'name' in 'where clause'
+mysql> SELECT *
+    -> FROM students
+    -> WHERE student_name LIKE 'A%';
++------------+--------------+------------------+------------+------+-------+
+| student_id | student_name | email            | department | age  | marks |
++------------+--------------+------------------+------------+------+-------+
+|          7 | Anjali       | anjali@gmail.com | CSE        |   22 | 95.00 |
+|         10 | Arjun        | arjun@gmail.com  | ECE        |   22 | 82.50 |
++------------+--------------+------------------+------------+------+-------+
+2 rows in set (0.05 sec)
+
+mysql> use company_db1
+Database changed
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE salary > 40000;
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           1 | John          | Manager     | HR         | 50000.00 | 2022-01-15   |
+|           2 | David         | Developer   | IT         | 45000.00 | 2021-03-20   |
+|           6 | Rahul         | Accountant  | Finance    | 42000.00 | 2020-11-18   |
+|           8 | Kiran         | Team Leader | IT         | 55000.00 | 2019-06-05   |
+|           9 | Sneha         | Developer   | IT         | 47000.00 | 2022-08-22   |
+|          10 | Arjun         | Manager     | Sales      | 60000.00 | 2020-04-30   |
++-------------+---------------+-------------+------------+----------+--------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE department = 'IT';
++-------------+---------------+-------------+------------+----------+--------------+
+| employee_id | employee_name | designation | department | salary   | joining_date |
++-------------+---------------+-------------+------------+----------+--------------+
+|           2 | David         | Developer   | IT         | 45000.00 | 2021-03-20   |
+|           3 | Smith         | Tester      | IT         | 35000.00 | 2023-05-10   |
+|           5 | Priya         | Designer    | IT         | 38000.00 | 2021-09-25   |
+|           8 | Kiran         | Team Leader | IT         | 55000.00 | 2019-06-05   |
+|           9 | Sneha         | Developer   | IT         | 47000.00 | 2022-08-22   |
++-------------+---------------+-------------+------------+----------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE salary BETWEEN 30000 AND 60000;
++-------------+---------------+--------------+------------+----------+--------------+
+| employee_id | employee_name | designation  | department | salary   | joining_date |
++-------------+---------------+--------------+------------+----------+--------------+
+|           1 | John          | Manager      | HR         | 50000.00 | 2022-01-15   |
+|           2 | David         | Developer    | IT         | 45000.00 | 2021-03-20   |
+|           3 | Smith         | Tester       | IT         | 35000.00 | 2023-05-10   |
+|           4 | Robert        | Analyst      | Finance    | 40000.00 | 2022-07-12   |
+|           5 | Priya         | Designer     | IT         | 38000.00 | 2021-09-25   |
+|           6 | Rahul         | Accountant   | Finance    | 42000.00 | 2020-11-18   |
+|           7 | Anjali        | HR Executive | HR         | 30000.00 | 2023-02-14   |
+|           8 | Kiran         | Team Leader  | IT         | 55000.00 | 2019-06-05   |
+|           9 | Sneha         | Developer    | IT         | 47000.00 | 2022-08-22   |
+|          10 | Arjun         | Manager      | Sales      | 60000.00 | 2020-04-30   |
++-------------+---------------+--------------+------------+----------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE department IN ('HR', 'Finance');
++-------------+---------------+--------------+------------+----------+--------------+
+| employee_id | employee_name | designation  | department | salary   | joining_date |
++-------------+---------------+--------------+------------+----------+--------------+
+|           1 | John          | Manager      | HR         | 50000.00 | 2022-01-15   |
+|           4 | Robert        | Analyst      | Finance    | 40000.00 | 2022-07-12   |
+|           6 | Rahul         | Accountant   | Finance    | 42000.00 | 2020-11-18   |
+|           7 | Anjali        | HR Executive | HR         | 30000.00 | 2023-02-14   |
++-------------+---------------+--------------+------------+----------+--------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM employees
+    -> WHERE joining_date > '2024-01-01';
+Empty set (0.00 sec)
+
+mysql>
+mysql>
+mysql>
+mysql>
+mysql>
+mysql> USE inventory_db;
+Database changed
+mysql> SELECT *
+    -> FROM products
+    -> WHERE price > 1000;
++------------+--------------+-------------+----------+----------+----------+
+| product_id | product_name | category    | price    | quantity | supplier |
++------------+--------------+-------------+----------+----------+----------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell     |
+|          2 | Mobile       | Electronics | 25000.00 |       20 | Samsung  |
+|          3 | Keyboard     | Accessories |  1500.00 |       30 | HP       |
+|          5 | Monitor      | Electronics | 12000.00 |       15 | LG       |
+|          6 | Printer      | Electronics | 18000.00 |        8 | Canon    |
+|          7 | Chair        | Furniture   |  5000.00 |       12 | Godrej   |
+|          8 | Table        | Furniture   |  7500.00 |       10 | IKEA     |
+|          9 | Headphones   | Accessories |  2000.00 |       25 | Sony     |
+|         10 | Tablet       | Electronics | 30000.00 |        5 | Apple    |
++------------+--------------+-------------+----------+----------+----------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE quantity < 10;
++------------+--------------+-------------+----------+----------+----------+
+| product_id | product_name | category    | price    | quantity | supplier |
++------------+--------------+-------------+----------+----------+----------+
+|          6 | Printer      | Electronics | 18000.00 |        8 | Canon    |
+|         10 | Tablet       | Electronics | 30000.00 |        5 | Apple    |
++------------+--------------+-------------+----------+----------+----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE category IN ('Electronics', 'Furniture');
++------------+--------------+-------------+----------+----------+----------+
+| product_id | product_name | category    | price    | quantity | supplier |
++------------+--------------+-------------+----------+----------+----------+
+|          1 | Laptop       | Electronics | 55000.00 |       10 | Dell     |
+|          2 | Mobile       | Electronics | 25000.00 |       20 | Samsung  |
+|          5 | Monitor      | Electronics | 12000.00 |       15 | LG       |
+|          6 | Printer      | Electronics | 18000.00 |        8 | Canon    |
+|          7 | Chair        | Furniture   |  5000.00 |       12 | Godrej   |
+|          8 | Table        | Furniture   |  7500.00 |       10 | IKEA     |
+|         10 | Tablet       | Electronics | 30000.00 |        5 | Apple    |
++------------+--------------+-------------+----------+----------+----------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE product_name LIKE '%Phone%';
++------------+--------------+-------------+---------+----------+----------+
+| product_id | product_name | category    | price   | quantity | supplier |
++------------+--------------+-------------+---------+----------+----------+
+|          9 | Headphones   | Accessories | 2000.00 |       25 | Sony     |
++------------+--------------+-------------+---------+----------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM products
+    -> WHERE price BETWEEN 500 AND 5000;
++------------+--------------+-------------+---------+----------+----------+
+| product_id | product_name | category    | price   | quantity | supplier |
++------------+--------------+-------------+---------+----------+----------+
+|          3 | Keyboard     | Accessories | 1500.00 |       30 | HP       |
+|          4 | Mouse        | Accessories |  800.00 |       40 | Logitech |
+|          7 | Chair        | Furniture   | 5000.00 |       12 | Godrej   |
+|          9 | Headphones   | Accessories | 2000.00 |       25 | Sony     |
++------------+--------------+-------------+---------+----------+----------+
+4 rows in set (0.00 sec)
